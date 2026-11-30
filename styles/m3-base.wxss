@@ -1,0 +1,305 @@
+/* ==========================================================================
+   M3-Visual · Material Design 3 (Material You) 微信小程序基础样式库
+   - 浅色 / 护眼深色双主题 Tonal 色阶
+   - 无阴影、大圆角卡片、胶囊按钮、分段选择、Filter Chips、行式表单与明细列表
+   ========================================================================== */
+
+page {
+  --bg: #F0F4F9;
+  --card: #FFFFFF;
+  --soft: #E9EEF6;
+  --soft2: #E1E7F0;
+  --seg: #E5EBF3;
+  --chipbg: transparent;
+  --track: #DCE3EE;
+  --dot: #C7D0DD;
+  --navbg: #F0F4F9;
+  --tabtxt: #444746;
+  --btnbg: #E9EEF6;
+  --fade0: rgba(240, 244, 249, 0);
+  --fade94: rgba(240, 244, 249, .96);
+
+  /* Material 3 Tonal Tokens */
+  --ink: #1F1F1F;
+  --ink2: #444746;
+  --ink3: #747775;
+  --blue: #0B57D0;
+  --on-blue: #FFFFFF;
+  --pri-bg: #D3E3FD;
+  --on-pri: #041E49;
+  --on-pri-sub: rgba(4, 30, 73, .70);
+  --ring-track: rgba(11, 87, 208, .14);
+  --sec-bg: #C2E7FF;
+  --on-sec: #001D35;
+  --ter-bg: #C4EED0;
+  --on-ter: #072711;
+  --warn-bg: #FEEFC3;
+  --on-warn: #412D00;
+  --err-bg: #F9DEDC;
+  --on-err: #410E0B;
+
+  --teal: #146C2E;
+  --orange: #8B5000;
+  --red: #B3261E;
+  --line: #E0E3E7;
+  --card-border: none;
+  --sh: none;
+
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+view, text, input, button { box-sizing: border-box; }
+
+.page {
+  padding: 0 32rpx calc(64rpx + env(safe-area-inset-bottom));
+  min-height: 100vh;
+  background: var(--bg);
+}
+.page-scroll {
+  width: 100%;
+  height: 100vh;
+}
+.page-tab { padding-bottom: calc(236rpx + env(safe-area-inset-bottom)); }
+
+/* ---------- Material 3 大圆角 Tonal 卡片与数字排版 ---------- */
+.card {
+  background: var(--card);
+  border-radius: 44rpx;
+  padding: 32rpx;
+  position: relative;
+}
+.card-tight { padding: 0 32rpx; }
+.k { font-size: 22rpx; font-weight: 600; color: var(--ink3); letter-spacing: .3rpx; }
+.mid {
+  font-size: 54rpx; font-weight: 800; letter-spacing: -.8rpx;
+  font-variant-numeric: tabular-nums; font-feature-settings: "tnum";
+}
+.big {
+  font-size: 128rpx; font-weight: 800; line-height: .94;
+  letter-spacing: -3rpx;
+  font-variant-numeric: tabular-nums; font-feature-settings: "tnum";
+}
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+.ph { font-size: 40rpx; font-weight: 700; color: var(--ink3); opacity: .75; }
+
+.pill {
+  display: inline-block; font-size: 20rpx; font-weight: 600; color: var(--ink2);
+  background: var(--soft); padding: 8rpx 18rpx; border-radius: 999rpx; white-space: nowrap;
+}
+.pill-blue { color: var(--on-pri); background: var(--pri-bg); }
+.pill-teal { color: var(--on-ter); background: var(--ter-bg); }
+.pill-orange { color: var(--on-warn); background: var(--warn-bg); }
+.pill-red { color: var(--on-err); background: var(--err-bg); }
+
+.sec {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin: 34rpx 6rpx 16rpx;
+}
+.sec-title { font-size: 26rpx; font-weight: 700; color: var(--ink2); letter-spacing: 0; }
+.sec-more { font-size: 20rpx; color: var(--ink3); }
+
+/* ---------- Material 3 全胶囊按钮 ---------- */
+.btn {
+  height: 96rpx; border-radius: 999rpx; display: flex; align-items: center;
+  justify-content: center; gap: 12rpx; font-size: 28rpx; font-weight: 650;
+  color: var(--on-blue); background: var(--blue);
+  border: none;
+}
+.btn::after { border: none; }
+.btn-ghost { background: var(--sec-bg); color: var(--on-sec); }
+.btn-gray { background: var(--soft2); color: var(--ink2); }
+.btn-icon { width: 32rpx; height: 32rpx; }
+
+/* ---------- 分段控件 / Filter Chips ---------- */
+.seg {
+  display: inline-flex; background: var(--soft); border-radius: 999rpx; padding: 6rpx; gap: 4rpx;
+}
+.seg-item {
+  height: 54rpx; padding: 0 28rpx; border-radius: 999rpx; font-size: 24rpx;
+  font-weight: 600; color: var(--ink2); display: flex; align-items: center; justify-content: center;
+}
+.seg-item-on { background: var(--sec-bg); color: var(--on-sec); }
+.seg-sm .seg-item { height: 48rpx; padding: 0 22rpx; font-size: 22rpx; }
+
+.chips { display: flex; gap: 12rpx; }
+.chip {
+  height: 56rpx; padding: 0 24rpx; border-radius: 20rpx; border: 1rpx solid var(--line);
+  background: var(--chipbg); font-size: 22rpx; font-weight: 600; color: var(--ink2);
+  display: flex; align-items: center; justify-content: center;
+}
+.chip-on { background: var(--sec-bg); border-color: transparent; color: var(--on-sec); }
+
+/* ---------- 行式表单输入 ---------- */
+.fields {
+  background: var(--card); border-radius: 44rpx;
+  padding: 0 32rpx; margin-top: 18rpx;
+}
+.frow {
+  display: flex; align-items: center; gap: 8rpx; height: 108rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+.frow-last { border-bottom: none; }
+.frow-label { flex: 0 0 176rpx; font-size: 24rpx; font-weight: 600; color: var(--ink); line-height: 1.3; }
+.frow-input {
+  flex: 1; min-width: 0; height: 100%; font-size: 44rpx; font-weight: 800;
+  letter-spacing: -.8rpx; color: var(--ink); text-align: center;
+  font-variant-numeric: tabular-nums; font-feature-settings: "tnum";
+}
+.frow-ph { color: #B8C0CC; font-weight: 700; }
+.frow-unit { flex: 0 0 84rpx; text-align: right; font-size: 21rpx; font-weight: 600; color: var(--ink3); }
+
+/* ---------- Bento 网格 ---------- */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20rpx; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18rpx; }
+.cell {
+  background: var(--card); border-radius: 36rpx;
+  padding: 24rpx 26rpx 26rpx;
+}
+.cell-k { font-size: 20rpx; font-weight: 600; color: var(--ink3); }
+.cell-v {
+  font-size: 46rpx; font-weight: 800; letter-spacing: -.6rpx; margin-top: 6rpx;
+  font-variant-numeric: tabular-nums; font-feature-settings: "tnum";
+}
+.cell-u { font-size: 20rpx; font-weight: 600; color: var(--ink3); margin-left: 4rpx; }
+
+/* ---------- Hero 摘要卡与刻度条 ---------- */
+.hero { border-radius: 48rpx; padding: 34rpx 36rpx 30rpx; overflow: hidden; }
+.scoreline { display: flex; align-items: flex-end; gap: 10rpx; margin-top: 8rpx; }
+.scoreline-u { font-size: 26rpx; font-weight: 600; color: var(--ink2); padding-bottom: 10rpx; }
+.badge {
+  position: absolute; right: 36rpx; top: 34rpx; font-size: 22rpx; font-weight: 700;
+  color: var(--on-warn); background: var(--warn-bg); padding: 10rpx 22rpx; border-radius: 999rpx;
+}
+.badge-good { color: var(--on-ter); background: var(--ter-bg); }
+.badge-best { color: var(--on-pri); background: var(--pri-bg); }
+.badge-bad { color: var(--on-err); background: var(--err-bg); }
+
+.gauge { position: relative; height: 62rpx; margin-top: 26rpx; }
+.gauge-track { position: absolute; left: 0; right: 0; top: 16rpx; height: 12rpx; border-radius: 999rpx; background: var(--track); }
+.gauge-fill { position: absolute; left: 0; top: 16rpx; height: 12rpx; border-radius: 999rpx; background: var(--blue); }
+.gauge-dot {
+  position: absolute; top: 6rpx; width: 32rpx; height: 32rpx; margin-left: -16rpx; border-radius: 50%;
+  background: var(--card); border: 6rpx solid var(--blue);
+}
+.gauge-marks { position: absolute; left: 0; right: 0; top: 44rpx; height: 20rpx; }
+.gauge-marks text {
+  position: absolute; font-size: 18rpx; color: var(--ink3); transform: translateX(-50%);
+  font-variant-numeric: tabular-nums; font-feature-settings: "tnum";
+}
+
+.delta { display: flex; align-items: flex-start; gap: 12rpx; margin-top: 20rpx; }
+.delta-dot { width: 12rpx; height: 12rpx; border-radius: 50%; background: var(--blue); margin-top: 10rpx; flex: 0 0 auto; }
+.delta-text { font-size: 23rpx; color: var(--ink2); line-height: 1.45; }
+.delta-text .b { color: var(--ink); font-weight: 700; }
+
+/* ---------- Primary Container 主卡（Google Fit / Pixel Weather 质感） ---------- */
+.bigblue {
+  margin-top: 24rpx;
+  border-radius: 48rpx; padding: 34rpx 36rpx 28rpx; overflow: hidden;
+  background: var(--pri-bg);
+  color: var(--on-pri);
+}
+.bigblue .bk { font-size: 22rpx; font-weight: 600; color: var(--on-pri-sub); letter-spacing: .4rpx; }
+.bigblue .bv {
+  font-size: 124rpx; font-weight: 800; line-height: .96; letter-spacing: -3rpx; margin-top: 10rpx;
+  color: var(--on-pri);
+  font-variant-numeric: tabular-nums; font-feature-settings: "tnum";
+}
+.bigblue .bv-u { font-size: 30rpx; font-weight: 600; margin-left: 8rpx; color: var(--on-pri-sub); }
+.bigblue .bs { font-size: 22rpx; color: var(--on-pri-sub); margin-top: 12rpx; }
+
+/* ---------- 表格与列表 ---------- */
+.tbl { width: 100%; }
+.tr { display: flex; align-items: center; padding: 18rpx 0; border-top: 1rpx solid var(--line); font-size: 22rpx; color: var(--ink2); }
+.tr-hi { color: var(--blue); font-weight: 700; }
+.td { flex: 1; font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+.td-r { text-align: right; }
+
+.rows {
+  background: var(--card); border-radius: 44rpx;
+  padding: 4rpx 30rpx;
+}
+.row { display: flex; align-items: center; justify-content: space-between; padding: 22rpx 0; border-bottom: 1rpx solid var(--line); gap: 16rpx; }
+.row-last { border-bottom: none; }
+.row-t { font-size: 25rpx; font-weight: 600; color: var(--ink); }
+.row-s { font-size: 20rpx; color: var(--ink3); margin-top: 4rpx; }
+.row-r {
+  font-size: 24rpx; font-weight: 700; color: var(--ink);
+  font-variant-numeric: tabular-nums; font-feature-settings: "tnum";
+}
+.ico-sq {
+  width: 72rpx; height: 72rpx; border-radius: 50%;
+  background: var(--soft);
+  display: flex; align-items: center; justify-content: center; flex: 0 0 auto;
+}
+.ico-sq image { width: 34rpx; height: 34rpx; }
+.ico-mono { display: block; }
+
+/* ---------- 离屏 Canvas 导出容器 ---------- */
+.poster-offscreen {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+  width: 360px;
+  height: 480px;
+  pointer-events: none;
+}
+
+.footnote { margin-top: 20rpx; text-align: center; font-size: 19rpx; color: var(--ink3); line-height: 1.65; }
+.footnote-l { text-align: left; }
+
+.empty { padding: 80rpx 40rpx; text-align: center; }
+.empty-t { font-size: 26rpx; font-weight: 700; color: var(--ink2); }
+.empty-s { font-size: 21rpx; color: var(--ink3); margin-top: 10rpx; line-height: 1.6; }
+
+/* ---------- 深色主题（Material 3 Android 15 护眼 Tonal Dark） ---------- */
+@media (prefers-color-scheme: dark) {
+  page {
+    --bg: #131314;
+    --card: #1E1F20;
+    --soft: #282A2C;
+    --soft2: #2D2F31;
+    --seg: #282A2C;
+    --chipbg: transparent;
+    --track: #333537;
+    --dot: #444746;
+    --navbg: #131314;
+    --tabtxt: #C4C7C5;
+    --btnbg: #282A2C;
+    --fade0: rgba(19, 19, 20, 0);
+    --fade94: rgba(19, 19, 20, .96);
+
+    --ink: #E3E3E3;
+    --ink2: #C4C7C5;
+    --ink3: #8E918F;
+    --blue: #A8C7FA;
+    --on-blue: #062E6F;
+    --pri-bg: #1A2B45;
+    --on-pri: #D3E3FD;
+    --on-pri-sub: rgba(211, 227, 253, .72);
+    --ring-track: rgba(168, 199, 250, .18);
+    --sec-bg: #004A77;
+    --on-sec: #C2E7FF;
+    --ter-bg: #0F5223;
+    --on-ter: #C4EED0;
+    --warn-bg: #563D00;
+    --on-warn: #FEEFC3;
+    --err-bg: #8C1D18;
+    --on-err: #F9DEDC;
+
+    --teal: #81C995;
+    --orange: #FDE293;
+    --red: #F2B8B5;
+    --line: #333537;
+    --sh: none;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .page { background: var(--bg); }
+  .btn-icon { filter: brightness(0) opacity(0.85); }
+  .ico-mono { filter: brightness(0) invert(0.82); }
+  .frow-ph { color: #525558; }
+}

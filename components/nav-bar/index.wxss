@@ -1,0 +1,67 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--navbg, #F0F4F9);
+  margin: 0 -32rpx 8rpx;
+}
+
+/* 整条铺满屏幕宽：左右按钮绝对定位，标题默认在屏幕正中，
+   右侧动作按钮的 right 由 JS 按胶囊位置注入，不会压到「··· / 关闭」 */
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.btn {
+  position: absolute;
+  left: 32rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: var(--btnbg, #E9EEF6);
+  border: none;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+.btn-hover { opacity: .72; }
+.ico { width: 36rpx; height: 36rpx; }
+
+.ttl {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 30rpx;
+  font-weight: 700;
+  letter-spacing: -.2rpx;
+  color: var(--ink, #1F1F1F);
+}
+
+.act {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 60rpx;
+  padding: 0 22rpx;
+  border-radius: 999rpx;
+  background: var(--sec-bg, #C2E7FF);
+  color: var(--on-sec, #001D35);
+  font-size: 24rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.act-hover { opacity: .82; }
+.act-compact { padding: 0 12rpx; font-size: 22rpx; }

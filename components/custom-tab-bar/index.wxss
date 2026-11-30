@@ -1,0 +1,98 @@
+.m3-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  background: #FFFFFF;
+  border-top: 1rpx solid #E0E3E7;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.m3-list {
+  display: flex;
+  align-items: center;
+  height: 128rpx;
+  padding: 0 12rpx;
+}
+
+.m3-item {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+}
+
+.m3-hover {
+  opacity: 0.72;
+}
+
+.m3-indicator {
+  position: relative;
+  width: 128rpx;
+  height: 64rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.m3-pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 999rpx;
+  background: #C2E7FF;
+  opacity: 0;
+  transform: scaleX(0.45);
+  transition: transform 0.22s cubic-bezier(0.2, 0, 0, 1), opacity 0.18s ease;
+}
+
+.m3-item.is-on .m3-pill {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.m3-ico {
+  position: relative;
+  z-index: 1;
+  width: 44rpx;
+  height: 44rpx;
+  display: block;
+}
+
+.m3-label {
+  font-size: 22rpx;
+  line-height: 1.2;
+  font-weight: 500;
+  color: #444746;
+  letter-spacing: 0.2rpx;
+}
+
+.m3-item.is-on .m3-label {
+  font-weight: 700;
+  color: #1F1F1F;
+}
+
+.m3-nav.is-dark {
+  background: #1E1F20;
+  border-top-color: #2C2E30;
+}
+
+.m3-nav.is-dark .m3-pill {
+  background: #004A77;
+}
+
+.m3-nav.is-dark .m3-label {
+  color: #C4C7C5;
+}
+
+.m3-nav.is-dark .m3-item.is-on .m3-label {
+  color: #E3E3E3;
+}

@@ -1,0 +1,14 @@
+<view class="nav" style="padding-top:{{statusBarHeight}}px">
+  <view class="bar" style="height:{{navH}}px">
+    <view wx:if="{{back}}" class="btn" bindtap="onBack" hover-class="btn-hover">
+      <image class="ico" src="{{backSrc}}" mode="aspectFit" />
+    </view>
+    <view wx:elif="{{leftIcon}}" class="btn" bindtap="onLeft" hover-class="btn-hover">
+      <image class="ico" src="{{leftSrc}}" mode="aspectFit" />
+    </view>
+
+    <view class="ttl" style="left:{{titleLeft}}px;max-width:{{titleMax}}px">{{title}}</view>
+
+    <view wx:if="{{act}}" class="act {{compact ? 'act-compact' : ''}}" style="right:{{actRight}}px" bindtap="onAct" hover-class="act-hover">{{act}}</view>
+  </view>
+</view>

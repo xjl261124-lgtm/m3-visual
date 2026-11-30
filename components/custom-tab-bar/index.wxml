@@ -1,0 +1,22 @@
+<view class="m3-nav {{dark ? 'is-dark' : ''}}">
+  <view class="m3-list">
+    <view
+      wx:for="{{list}}"
+      wx:key="url"
+      class="m3-item {{selected === index ? 'is-on' : ''}}"
+      data-index="{{index}}"
+      data-url="{{item.url}}"
+      bindtap="onTap"
+      hover-class="m3-hover"
+      hover-stay-time="60">
+      <view class="m3-indicator">
+        <view class="m3-pill"></view>
+        <image
+          class="m3-ico"
+          src="{{selected === index ? (dark ? item.selectedDarkIcon : item.selectedIcon) : (dark ? item.darkIcon : item.icon)}}"
+          mode="aspectFit" />
+      </view>
+      <text class="m3-label">{{item.text}}</text>
+    </view>
+  </view>
+</view>
